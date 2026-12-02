@@ -1,19 +1,19 @@
+# Historique Git : change à chaque commit, invaliderait le cache sans servir au job.
 .git
 .github
-.kraken
+# Environnement virtuel de l'hôte : binaires de ma machine, incompatibles avec le conteneur.
 .venv
+# Sorties et caches locaux : générés, non reproductibles.
+output/
+out/
+reports/
 **/__pycache__
 **/*.pyc
 .pytest_cache
 .ruff_cache
+# Les tests tournent en CI, pas dans l'image d'exécution.
+tests/
+# Secrets : jamais dans le contexte de build.
 .env
 *.pem
 *.key
-tests/
-output/
-reports/
-target/
-logs/
-dbt_packages/
-*.duckdb
-kraken.yml
