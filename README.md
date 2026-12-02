@@ -55,3 +55,5 @@ Chaque entrée correspond à un contrôle de `make doctor`.
 docker build -t kraken-bootstrap .
 docker run --rm -e OUTPUT_DIR=/out -v "$(pwd)/out:/out" kraken-bootstrap
 ```
+
+Le volume relie le dossier `out/` de ta machine au dossier `/out` du conteneur : sans lui, le Parquet reste dans le conteneur et disparaît avec `--rm`. Sous Linux, crée d'abord le dossier inscriptible par l'utilisateur du conteneur (uid 1000) : `mkdir -p out && chmod 777 out`.
