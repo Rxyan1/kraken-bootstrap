@@ -48,3 +48,12 @@ Chaque entrée correspond à un contrôle de `make doctor`.
   git config --global user.email "toi@exemple.fr"
   ```
 - **`make install` échoue** : `make doctor` exige Python ≥ 3.11 et les dépendances épinglées supportent Python 3.11 à 3.14. Vérifie `python3 --version`, ou utilise une version précise : `make install PYTHON=python3.12`.
+
+## Lancer avec Docker
+
+```bash
+docker build -t kraken-bootstrap .
+docker run --rm -e OUTPUT_DIR=/out -v "$(pwd)/out:/out" kraken-bootstrap
+```
+
+Le volume relie le dossier `out/` de ta machine au dossier `/out` du conteneur : sans lui, le Parquet reste dans le conteneur et disparaît avec `--rm`. Sous Linux, crée d'abord le dossier inscriptible par l'utilisateur du conteneur (uid 1000) : `mkdir -p out && chmod 777 out`.
